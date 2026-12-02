@@ -6,7 +6,6 @@ import { Link } from "@tanstack/react-router";
 import { clientLogos } from "@/lib/client-logos";
 import { portfolio, googleReviews } from "./portfolio";
 import { InsightsCards } from "./InsightsCards";
-import ramalhosLogo from "./assets/ramalhos-brasil-logo.png.asset.json";
 import texture from "@/assets/aumar-bg.jpg.asset.json";
 import contactVideo from "@/assets/contact-video.mp4.asset.json";
 import seaVideo from "@/assets/sea-video.mp4.asset.json";
@@ -18,13 +17,7 @@ const WA = `https://wa.me/5519986059558?text=${encodeURIComponent(
 )}`;
 const B2S = "https://b2smarketing.com.br/";
 
-// Official original logo: https://ramalhos.com.br/wp-content/uploads/2025/02/logotipo-Ramalhos_Brasil.png
-// Keep this replacement local: the homepage retains its original shared list.
-export const novoClientLogos = clientLogos.map(logo =>
-  logo.name === "Grupo Pura"
-    ? { name: "Ramalhos Brasil", url: ramalhosLogo.url }
-    : logo,
-);
+export const novoClientLogos = clientLogos;
 
 const nav = [
   ["solucoes", "Soluções"],
