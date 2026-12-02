@@ -1,0 +1,368 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-weight: 300;
+}
+
+.client-logo-marquee {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.client-logo-marquee::-webkit-scrollbar {
+  display: none;
+}
+
+.client-logo-image {
+  filter: sepia(1) saturate(3.2) hue-rotate(338deg) brightness(0.56) contrast(1.35);
+  opacity: 0.82;
+  transition: filter 300ms ease, opacity 300ms ease, transform 300ms ease;
+}
+
+.client-logo-item:hover .client-logo-image,
+.client-logo-item:focus-visible .client-logo-image,
+.client-logo-item.is-active .client-logo-image {
+  filter: none;
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.client-logo-item:focus-visible {
+  outline: 1px solid var(--color-brand-cobre);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@custom-variant dark (&:is(.dark *));
+
+/* Georgia (self-hosted via Lovable Assets CDN) */
+@font-face {
+  font-family: "Georgia Aumar";
+  src: url("/__l5e/assets-v1/2ab5aadb-5cd2-4864-98de-d36c8ae9d822/Georgia.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Georgia Aumar";
+  src: url("/__l5e/assets-v1/72a79da0-02c8-431f-a7fb-4f3230ff6670/Georgia-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Georgia Aumar";
+  src: url("/__l5e/assets-v1/8922c177-8883-4dcc-a498-546aa618cbb1/Georgia-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Georgia Aumar";
+  src: url("/__l5e/assets-v1/3fafaa03-c50f-4f46-805e-6e63f8747642/Georgia-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-serif: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-marrom: #7d3318;
+  --color-brand-cobre: #a37037;
+  --color-brand-ouro: #a37037;
+  --color-brand-bege: #eddfd6;
+  --color-brand-marrom-escuro: #4a2213;
+  --color-brand-texto: #7a6a5e;
+  --color-brand-divisor: #d3b9a8;
+  --color-brand-creme: #faedc3;
+  --color-iri-peach: #f6d3c0;
+  --color-iri-pink: #e8b8c8;
+  --color-iri-mint: #b8dcc8;
+  --color-iri-lavender: #c8bcd8;
+  --color-iri-sky: #bcd0dc;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+
+
+/* Editorial emphasis — quiet serif italic accent, no rainbow/holographic gradient */
+.editorial-accent {
+  color: var(--color-brand-cobre);
+}
+
+/* Discrete metallic sheen on hover — used on copper/relief elements */
+.metal-sheen {
+  transition: filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.metal-sheen:hover {
+  filter: brightness(1.08);
+}
+
+/* Premium paper texture — subtle grain + fine fiber lines, editorial stationery feel */
+.paper-premium {
+  position: relative;
+  background-color: #eddfd6;
+  background-image:
+    repeating-linear-gradient(128deg, rgba(125, 51, 24, 0.02) 0px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(38deg, rgba(125, 51, 24, 0.015) 0px, transparent 1px, transparent 4px),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.49 0 0 0 0 0.2 0 0 0 0 0.09 0 0 0 0.035 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: auto, auto, 140px 140px;
+}
+
+/* Hero — chapa marrom fosca, textura de papel/couro da marca (sem degradê laranja) */
+.hero-copper-bg {
+  position: relative;
+  background-color: #7d3318;
+  background-image:
+    /* microtextura de couro/papel */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.35  0 0 0 0 0.16  0 0 0 0 0.07  0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    /* fibras finas do papel */
+    repeating-linear-gradient(122deg, rgba(0, 0, 0, 0.05) 0px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(32deg, rgba(255, 220, 180, 0.03) 0px, transparent 1px, transparent 5px),
+    /* vinheta suave, sem brilho metálico */
+    radial-gradient(ellipse at 50% 20%, #8a3a1b 0%, #7d3318 45%, #63270f 100%);
+  background-size: 180px 180px, auto, auto, 100% 100%;
+  background-blend-mode: overlay, normal, normal, normal;
+}
+
+
+/* Hero seal — chamfered, engraved look, like a medallion sunk into the surface */
+.seal-frame {
+  position: relative;
+  isolation: isolate;
+  border-radius: 9999px;
+  box-shadow:
+    0 1px 0 rgba(250, 237, 195, 0.12),
+    0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.seal-frame::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.18) 40%,
+    rgba(255, 255, 255, 0.05) 62%,
+    transparent 76%
+  );
+  filter: blur(28px);
+  z-index: -1;
+}
+
+.seal-frame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8%;
+  width: 62%;
+  height: 18%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.16), transparent 72%);
+  filter: blur(10px);
+  z-index: -1;
+}
+
+.seal-frame-icon {
+  filter:
+    brightness(1.04) contrast(1.05)
+    drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35))
+    drop-shadow(0 -1px 1px rgba(255, 255, 255, 0.25));
+}
+
+/* Copper relief with indirect white neon backlight — "Pra quem somos" section */
+.copper-relief {
+  position: relative;
+  isolation: isolate;
+}
+
+.copper-relief::before {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.16) 38%,
+    rgba(255, 255, 255, 0.04) 60%,
+    transparent 74%
+  );
+  filter: blur(26px);
+  z-index: -1;
+}
+
+.copper-relief::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10%;
+  width: 58%;
+  height: 16%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.14), transparent 72%);
+  filter: blur(9px);
+  z-index: -1;
+}
+
+.copper-relief-icon {
+  filter:
+    sepia(1) saturate(3.2) hue-rotate(-12deg) brightness(0.88) contrast(1.18)
+    drop-shadow(0 7px 10px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 -2px 3px rgba(255, 255, 255, 0.3))
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.1));
+}
