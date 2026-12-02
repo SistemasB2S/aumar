@@ -1,5 +1,3 @@
-import helukabelLogo from "@/assets/clientes/cliente-20.png.asset.json";
-import primiciaPhoto from "./assets/use-primicia.webp.asset.json";
 
 export type InsightBlock = { type: "h2" | "h3" | "p"; text: string };
 
@@ -29,7 +27,7 @@ export const insights: Insight[] = [
       "Presença em feira de negócios é experiência de marca ao vivo. Revisitamos a participação da Helukabel do Brasil na EXPOMAFE e o que um estande bem pensado comunica.",
     cover: {
       kind: "logo",
-      src: helukabelLogo.url,
+      src: "/client-logos/helukabel.png",
       alt: "Logotipo da Helukabel em composição gráfica editorial da Aumar",
     },
     lead:
@@ -64,7 +62,7 @@ export const insights: Insight[] = [
       "Reposicionar uma marca é mais do que trocar um logotipo. A transformação da USE Primícia mostra como identidade visual e comunicação caminham juntas.",
     cover: {
       kind: "photo",
-      src: primiciaPhoto.url,
+      src: "/insights/use-primicia.webp",
       alt: "Fábrica da USE Primícia vista de fora, fotografia publicada pela B2S Marketing",
       credit: "Fotografia publicada na fonte original",
     },
