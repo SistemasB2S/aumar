@@ -3,9 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring, useMotionValue, AnimatePresence } from "framer-motion";
 import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, X, MessageCircle, Instagram, Facebook, Linkedin } from "lucide-react";
 import { clientLogos } from "@/lib/client-logos";
-import hrzLight from "@/assets/aumar-hrz-light.png.asset.json";
-import icoLight from "@/assets/aumar-ico-light.png.asset.json";
-import bg from "@/assets/aumar-bg.jpg.asset.json";
+const bg = "/aumar-bg.jpg";
 
 export const Route = createFileRoute("/antiga")({
   component: Index,
@@ -327,7 +325,7 @@ export function Index() {
       className="relative min-h-screen overflow-x-clip font-[family-name:var(--font-sans)] text-[color:var(--color-brand-bege)]"
       style={{
         backgroundColor: "#7D3318",
-        backgroundImage: `url(${bg.url})`,
+        backgroundImage: `url(${bg})`,
         backgroundRepeat: "repeat",
         backgroundSize: "600px auto",
       }}
@@ -458,7 +456,7 @@ export function Index() {
           aria-hidden
           className="absolute inset-0 opacity-40 mix-blend-overlay pointer-events-none"
           style={{
-            backgroundImage: `url(${bg.url})`,
+            backgroundImage: `url(${bg})`,
             backgroundRepeat: "repeat",
             backgroundSize: "600px auto",
           }}

@@ -6,9 +6,7 @@ import { Link } from "@tanstack/react-router";
 import { clientLogos } from "@/lib/client-logos";
 import { portfolio, googleReviews } from "./portfolio";
 import { InsightsCards } from "./InsightsCards";
-import texture from "@/assets/aumar-bg.jpg.asset.json";
-import contactVideo from "@/assets/contact-video.mp4.asset.json";
-import seaVideo from "@/assets/sea-video.mp4.asset.json";
+const texture = "/aumar-bg.jpg";
 import { HeroVideos } from "./HeroVideos";
 import "./novo.css";
 
@@ -136,7 +134,7 @@ export function NovoPage() {
       <main id="topo">
         <section className="novo-hero">
           <HeroVideos />
-          <div className="novo-hero-texture" aria-hidden="true" style={{ backgroundImage: `url(${texture.url})`, backgroundRepeat: "repeat", backgroundSize: "600px auto" }} />
+          <div className="novo-hero-texture" aria-hidden="true" style={{ backgroundImage: `url(${texture})`, backgroundRepeat: "repeat", backgroundSize: "600px auto" }} />
           <div className="novo-wrap novo-hero-content">
             <h1>A gente se aprofunda no seu negócio para construir o caminho com você.</h1>
             <div className="novo-hero-actions">
@@ -211,7 +209,6 @@ export function NovoPage() {
         </section>
 
         <section id="google-reviews" className="novo-reviews" aria-labelledby="novo-google-title">
-          <video className="novo-reviews-video" src={seaVideo.url} autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1} />
           <div className="novo-reviews-veil" aria-hidden="true" />
           <WaveDivider top />
           <WaveDivider />
@@ -249,7 +246,6 @@ export function NovoPage() {
         )}
 
         <section id="contato" className="novo-section novo-contact">
-          <video className="novo-contact-video" src={contactVideo.url} autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1} />
           <div className="novo-contact-veil" aria-hidden="true" />
           <WaveDivider top />
           <WaveDivider tone="ink" />
