@@ -84,6 +84,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "A Aumar organiza o campo invisível das marcas. Aura, mar e método: uma abordagem holística para marcas que querem ser sentidas, não apenas vistas.",
       },
       { name: "author", content: "Aumar" },
+      { name: "robots", content: "index, follow" },
+      { name: "theme-color", content: "#0B4F4A" },
       { property: "og:title", content: "Aumar — o campo sensível das marcas" },
       {
         property: "og:description",
@@ -91,13 +93,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "A Aumar organiza o campo invisível das marcas. Aura, mar e método: uma abordagem holística para marcas que querem ser sentidas, não apenas vistas.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:url", content: "https://aumar.com.br/" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Aumar — o campo sensível das marcas" },
       { name: "twitter:description", content: "A Aumar organiza o campo invisível das marcas. Aura, mar e método: uma abordagem holística para marcas que querem ser sentidas, não apenas vistas." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/kAy8IaT5nVRxRKs7dzUkkgIMpYY2/social-images/social-1783617084552-vrt_light_20x.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/kAy8IaT5nVRxRKs7dzUkkgIMpYY2/social-images/social-1783617084552-vrt_light_20x.webp" },
+      { property: "og:image", content: "https://aumar.com.br/logo-aumar-claro.png" },
+      { property: "og:image:alt", content: "Aumar — Marketing Holístico" },
+      { name: "twitter:image", content: "https://aumar.com.br/logo-aumar-claro.png" },
+      { name: "twitter:image:alt", content: "Aumar — Marketing Holístico" },
     ],
     links: [
+      { rel: "canonical", href: "https://aumar.com.br/" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -111,6 +118,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap",
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Aumar",
+          url: "https://aumar.com.br/",
+          logo: "https://aumar.com.br/logo-aumar-claro.png",
+          description: "Marketing holístico para marcas, pessoas, experiências e presença digital.",
+          telephone: "+55 19 98605-9558",
+        }),
       },
     ],
     scripts: [
@@ -139,7 +158,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Mídia original em recuperação</title>
+  <desc id="desc">Placeholder temporário da Aumar para uma imagem de case que será substituída pelo arquivo original.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#713019"/>
+      <stop offset="1" stop-color="#371b16"/>
+    </linearGradient>
+    <pattern id="lines" width="52" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0V52" stroke="#f4e8d3" stroke-opacity=".045" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <rect width="1200" height="760" fill="url(#lines)"/>
+  <rect x="34" y="34" width="1132" height="692" rx="34" fill="none" stroke="#f4e8d3" stroke-opacity=".24" stroke-width="2"/>
+  <circle cx="600" cy="286" r="72" fill="none" stroke="#f4e8d3" stroke-opacity=".62" stroke-width="3"/>
+  <path d="M566 292l23-24 19 19 17-16 20 22" fill="none" stroke="#f4e8d3" stroke-opacity=".72" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="585" cy="279" r="5" fill="#e8b47c"/>
+  <text x="600" y="414" fill="#f4e8d3" font-family="Arial,sans-serif" font-size="27" letter-spacing="7" text-anchor="middle">AUMAR · CASE</text>
+  <text x="600" y="478" fill="#f4e8d3" font-family="Arial,sans-serif" font-size="21" letter-spacing="2" text-anchor="middle">MÍDIA ORIGINAL EM RECUPERAÇÃO</text>
+  <text x="600" y="523" fill="#f4e8d3" fill-opacity=".66" font-family="Arial,sans-serif" font-size="17" letter-spacing="1" text-anchor="middle">Este espaço será atualizado com o arquivo do projeto.</text>
+</svg>

@@ -17,6 +17,22 @@ function withTags(page: string) {
 }
 
 export const Route = createFileRoute("/cases")({
+  head: () => ({
+    meta: [
+      { title: "Cases Aumar — Marketing Holístico na prática" },
+      { name: "description", content: "Conheça cases da Aumar: marca, identidade, experiência e presença digital construídas com profundidade." },
+      { name: "robots", content: "index, follow" },
+      { property: "og:title", content: "Cases Aumar — Marketing Holístico na prática" },
+      { property: "og:description", content: "Cases da Aumar: marca, identidade e experiência construídas com profundidade." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://aumar.com.br/cases" },
+      { property: "og:image", content: "https://aumar.com.br/cases/aumar-logo.png" },
+      { property: "og:image:alt", content: "Aumar — Cases" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://aumar.com.br/cases/aumar-logo.png" },
+    ],
+    links: [{ rel: "canonical", href: "https://aumar.com.br/cases" }],
+  }),
   server: {
     handlers: {
       GET: () =>
