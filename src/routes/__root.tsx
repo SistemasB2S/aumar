@@ -119,6 +119,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap",
       },
+    ],
+    scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -131,8 +133,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           telephone: "+55 19 98605-9558",
         }),
       },
-    ],
-    scripts: [
       {
         src: "https://www.googletagmanager.com/gtag/js?id=AW-963493286",
         async: true,
@@ -189,3 +189,4 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
+
