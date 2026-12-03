@@ -119,6 +119,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap",
       },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Aumar",
+          url: "https://aumar.com.br/",
+          logo: "https://aumar.com.br/logo-aumar-claro.png",
+          description: "Marketing holístico para marcas, pessoas, experiências e presença digital.",
+          telephone: "+55 19 98605-9558",
+        }),
+      },
     ],
     scripts: [
       {
