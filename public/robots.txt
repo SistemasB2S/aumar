@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aumar.com.br/sitemap.xml
